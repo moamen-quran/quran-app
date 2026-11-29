@@ -1,16 +1,19 @@
-# القرآن الكريم (Quran app backup)
+# القرآن الكريم
 
-Versioned backup of the static site. Each version is stored as base64 text parts in `backup/<version>/part.NN.txt`
-(GitHub's web upload could not take a zip, so the zip is split into text).
+Download the app (a ZIP of the website, v40):
+https://github.com/moamen-quran/quran-app/releases/download/v40/moamen-quran-v40.zip
 
-Restore a version (for example v37):
+Older version v37: https://github.com/moamen-quran/quran-app/releases/download/v37/moamen-quran-v37.zip
 
-    cat backup/v37/part.*.txt | base64 -d > moamen-quran-v37.zip
-    sha256sum moamen-quran-v37.zip
+Live site: https://moamen-quran.github.io/quran-app/
 
-Expected sha256 for v37: acdd38ee60fa098f5814e2c41edfb81b3b590b5e73b5950b23e1acf3d3287c8a
+1. Download the ZIP above.
+2. Unzip it.
+3. Upload the folder to any static host (the file index.html must be at the top).
 
-Unzip it and upload the folder to any static host. GitHub Pages deploys the version named in the file `DEPLOY`
-through `.github/workflows/pages.yml`.
+Checks: sha256 of v40 is 615ac21584e32b39bcb31a3eda6acffaf8a4eef6154807951e8b444e20755384, v37 is acdd38ee60fa098f5814e2c41edfb81b3b590b5e73b5950b23e1acf3d3287c8a.
 
-Content: Quran text from Tanzil (CC BY 3.0, https://tanzil.net/docs/text_license). Other sources and licences are listed on the app's credits page.
+Notes for maintainers: the zips are also kept as base64 text parts in backup/<version>/ because GitHub's web upload would not take binary files.
+The file DEPLOY names the version served by GitHub Pages.
+
+Content: Quran text from Tanzil (CC BY 3.0, https://tanzil.net/docs/text_license). Other sources and licences are on the app's credits page.
