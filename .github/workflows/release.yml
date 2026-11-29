@@ -1,0 +1,28 @@
+name: Publish ZIP releases
+on:
+  push:
+    branches: [main]
+    paths: ['backup/**', '.github/workflows/release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build each version zip and publish it as a release asset
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for d in backup/*/; do
+            V=$(basename $d)
+            cat backup/$V/part.*.txt | base64 -d > moamen-quran-$V.zip
+            unzip -tq moamen-quran-$V.zip
+            S=$(sha256sum moamen-quran-$V.zip | cut -d' ' -f1)
+            if gh release view $V >/dev/null 2>&1; then
+              gh release upload $V moamen-quran-$V.zip --clobber
+            else
+              gh release create $V moamen-quran-$V.zip --title "القرآن الكريم $V" --notes "sha256: $S"
+            fi
+          done
